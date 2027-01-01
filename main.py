@@ -26,6 +26,13 @@ ENTRY = (
 
 
 def main() -> None:
+    # Enforce the sealed gate ourselves: the entry must be UTF-8 text of
+    # 1 to 1000 characters, not only whitespace. Fail loudly instead of
+    # writing an entry the grader would score 0.
+    if not (1 <= len(ENTRY) <= 1000 and ENTRY.strip()):
+        raise SystemExit(
+            f"entry text {len(ENTRY)} chars is outside the 1-1000 gate"
+        )
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
